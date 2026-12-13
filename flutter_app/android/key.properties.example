@@ -1,0 +1,5 @@
+# Copy this file to `flutter_app/android/key.properties` (never commit `key.properties` to git)
+storePassword=REPLACE_WITH_KEYSTORE_PASSWORD
+keyPassword=REPLACE_WITH_KEY_PASSWORD
+keyAlias=fivestar_upload
+storeFile=upload-keystore.jks

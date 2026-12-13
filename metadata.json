@@ -1,0 +1,6 @@
+{
+  "name": "Fivestar News",
+  "description": "Multilingual Gujarat breaking news, district & taluka updates, video bulletins, and 24x7 live TV in Gujarati, Hindi, and English.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

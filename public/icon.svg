@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="96" fill="#D71920"/>
+  <rect x="40" y="40" width="432" height="432" rx="72" fill="none" stroke="#FFFFFF" stroke-opacity="0.22" stroke-width="12"/>
+  <polygon points="256,88 289,186 392,186 309,248 340,348 256,286 172,348 203,248 120,186 223,186" fill="#FFFFFF"/>
+  <text x="256" y="430" text-anchor="middle" fill="#FFFFFF" font-family="Georgia, serif" font-weight="700" font-size="76" letter-spacing="4">NEWS</text>
+</svg>

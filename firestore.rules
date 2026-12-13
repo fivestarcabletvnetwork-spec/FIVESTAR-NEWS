@@ -1,0 +1,304 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Global Safety Net: default deny everything
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // --- Reusable Global Primitives ---
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedUser() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isBootstrappedAdmin() {
+      return isVerifiedUser() && request.auth.token.email == 'fivestarcabletvnetwork@gmail.com';
+    }
+
+    function isAdmin() {
+      return isBootstrappedAdmin() || (
+        isVerifiedUser() &&
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+      );
+    }
+
+    function isActiveReporter() {
+      return isVerifiedUser() &&
+        exists(/databases/$(database)/documents/reporters/$(request.auth.uid)) &&
+        get(/databases/$(database)/documents/reporters/$(request.auth.uid)).data.status == 'active';
+    }
+
+    function isValidString(val, minLen, maxLen) {
+      return val is string && val.size() >= minLen && val.size() <= maxLen;
+    }
+
+    function isValidSlug(val) {
+      return val is string && val.size() >= 2 && val.size() <= 40 && val.matches('^[a-z0-9_]+$');
+    }
+
+    // --- Entity Validation Blueprints ---
+
+    function isValidAdminRole(data) {
+      return data.keys().hasAll(['uid', 'displayName', 'createdAt']) &&
+        data.keys().hasOnly(['uid', 'displayName', 'createdAt']) &&
+        isValidId(data.uid) &&
+        isValidString(data.displayName, 1, 100) &&
+        data.createdAt is timestamp;
+    }
+
+    function isValidReporterRole(data) {
+      return data.keys().hasAll(['uid', 'displayName', 'districtId', 'status', 'createdAt', 'updatedAt']) &&
+        data.keys().hasOnly(['uid', 'displayName', 'districtId', 'status', 'createdAt', 'updatedAt']) &&
+        isValidId(data.uid) &&
+        isValidString(data.displayName, 2, 100) &&
+        isValidSlug(data.districtId) &&
+        data.status in ['active', 'suspended'] &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidArticle(data) {
+      return data.keys().hasAll([
+          'districtId', 'talukaId', 'category', 'status', 'isBreaking',
+          'titleGu', 'titleHi', 'titleEn',
+          'summaryGu', 'summaryHi', 'summaryEn',
+          'bodyGu', 'bodyHi', 'bodyEn',
+          'imageUrl', 'reporterName', 'authorId', 'viewsCount',
+          'createdAt', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'districtId', 'talukaId', 'category', 'status', 'isBreaking',
+          'titleGu', 'titleHi', 'titleEn',
+          'summaryGu', 'summaryHi', 'summaryEn',
+          'bodyGu', 'bodyHi', 'bodyEn',
+          'imageUrl', 'reporterName', 'authorId', 'viewsCount',
+          'createdAt', 'updatedAt'
+        ]) &&
+        isValidSlug(data.districtId) &&
+        isValidSlug(data.talukaId) &&
+        data.category in ['gujarat', 'politics', 'agri', 'sports', 'business'] &&
+        data.status in ['draft', 'published', 'archived'] &&
+        data.isBreaking is bool &&
+        isValidString(data.titleGu, 4, 240) &&
+        isValidString(data.titleHi, 4, 240) &&
+        isValidString(data.titleEn, 4, 240) &&
+        isValidString(data.summaryGu, 4, 600) &&
+        isValidString(data.summaryHi, 4, 600) &&
+        isValidString(data.summaryEn, 4, 600) &&
+        isValidString(data.bodyGu, 10, 5000) &&
+        isValidString(data.bodyHi, 10, 5000) &&
+        isValidString(data.bodyEn, 10, 5000) &&
+        isValidString(data.imageUrl, 5, 1000) &&
+        isValidString(data.reporterName, 2, 80) &&
+        isValidId(data.authorId) &&
+        data.viewsCount is int &&
+        data.viewsCount >= 0 &&
+        data.viewsCount <= 100000000 &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidBookmark(data, userId, articleId) {
+      return data.keys().hasAll(['articleId', 'userId', 'createdAt']) &&
+        data.keys().hasOnly(['articleId', 'userId', 'createdAt']) &&
+        isValidId(data.articleId) &&
+        data.articleId == articleId &&
+        isValidId(data.userId) &&
+        data.userId == userId &&
+        data.createdAt is timestamp;
+    }
+
+    function isValidCitizenTip(data) {
+      return data.keys().hasAll(['authorId', 'senderName', 'districtId', 'headline', 'details', 'status', 'createdAt', 'updatedAt']) &&
+        data.keys().hasOnly(['authorId', 'senderName', 'districtId', 'headline', 'details', 'status', 'createdAt', 'updatedAt']) &&
+        isValidId(data.authorId) &&
+        isValidString(data.senderName, 2, 80) &&
+        isValidSlug(data.districtId) &&
+        isValidString(data.headline, 4, 200) &&
+        isValidString(data.details, 10, 2000) &&
+        data.status in ['pending', 'reviewed', 'published'] &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidAdInquiry(data) {
+      return data.keys().hasAll(['authorId', 'businessName', 'phone', 'districtId', 'message', 'status', 'createdAt', 'updatedAt']) &&
+        data.keys().hasOnly(['authorId', 'businessName', 'phone', 'districtId', 'message', 'status', 'createdAt', 'updatedAt']) &&
+        isValidId(data.authorId) &&
+        isValidString(data.businessName, 2, 120) &&
+        isValidString(data.phone, 7, 20) &&
+        isValidSlug(data.districtId) &&
+        isValidString(data.message, 5, 1000) &&
+        data.status in ['new', 'contacted', 'closed'] &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    // --- Collection Rules ---
+
+    // 1. Admins Registry
+    match /admins/{adminId} {
+      allow get: if isSignedIn() && isValidId(adminId) && (request.auth.uid == adminId || isAdmin());
+      allow list: if isAdmin();
+      allow create: if isVerifiedUser() && isValidId(adminId) && isValidAdminRole(incoming()) &&
+        incoming().uid == adminId &&
+        incoming().createdAt == request.time &&
+        isAdmin();
+      allow update: if isVerifiedUser() && isValidId(adminId) && isValidAdminRole(incoming()) &&
+        incoming().uid == existing().uid &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().diff(existing()).affectedKeys().hasOnly(['displayName']) &&
+        isAdmin();
+      allow delete: if isVerifiedUser() && isValidId(adminId) && isAdmin() && request.auth.uid != adminId;
+    }
+
+    // 2. Reporters Registry
+    match /reporters/{reporterId} {
+      allow get: if isSignedIn() && isValidId(reporterId) && (request.auth.uid == reporterId || isAdmin());
+      allow list: if isAdmin();
+      allow create: if isVerifiedUser() && isValidId(reporterId) && isValidReporterRole(incoming()) &&
+        incoming().uid == reporterId &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time &&
+        isAdmin();
+      allow update: if isVerifiedUser() && isValidId(reporterId) && isValidReporterRole(incoming()) &&
+        incoming().uid == existing().uid &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time &&
+        incoming().diff(existing()).affectedKeys().hasOnly(['displayName', 'districtId', 'status', 'updatedAt']) &&
+        isAdmin();
+      allow delete: if isVerifiedUser() && isValidId(reporterId) && isAdmin();
+    }
+
+    // 3. News Articles
+    match /articles/{articleId} {
+      allow get: if isValidId(articleId) && (
+        existing().status == 'published' ||
+        isAdmin() ||
+        (isSignedIn() && existing().authorId == request.auth.uid)
+      );
+
+      allow list: if existing().status == 'published' ||
+        isAdmin() ||
+        (isSignedIn() && existing().authorId == request.auth.uid);
+
+      allow create: if isVerifiedUser() && isValidId(articleId) && isValidArticle(incoming()) &&
+        incoming().authorId == request.auth.uid &&
+        incoming().viewsCount == 0 &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time && (
+          isAdmin() ||
+          (isActiveReporter() && incoming().status == 'draft' && incoming().isBreaking == false)
+        );
+
+      allow update: if isVerifiedUser() && isValidId(articleId) && isValidArticle(incoming()) &&
+        incoming().authorId == existing().authorId &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time && (
+          // Action: Admin full editorial moderation/publish/archive
+          (isAdmin() && incoming().diff(existing()).affectedKeys().hasOnly([
+            'districtId', 'talukaId', 'category', 'status', 'isBreaking',
+            'titleGu', 'titleHi', 'titleEn',
+            'summaryGu', 'summaryHi', 'summaryEn',
+            'bodyGu', 'bodyHi', 'bodyEn',
+            'imageUrl', 'reporterName', 'updatedAt'
+          ])) ||
+          // Action: Reporter edits own non-archived draft
+          (isActiveReporter() &&
+            existing().authorId == request.auth.uid &&
+            existing().status == 'draft' &&
+            incoming().status == 'draft' &&
+            incoming().isBreaking == false &&
+            incoming().diff(existing()).affectedKeys().hasOnly([
+              'districtId', 'talukaId', 'category',
+              'titleGu', 'titleHi', 'titleEn',
+              'summaryGu', 'summaryHi', 'summaryEn',
+              'bodyGu', 'bodyHi', 'bodyEn',
+              'imageUrl', 'updatedAt'
+            ]))
+        );
+
+      allow delete: if isVerifiedUser() && isValidId(articleId) && isAdmin();
+    }
+
+    // 4. Per-User Saved Bookmarks
+    match /users/{userId}/bookmarks/{articleId} {
+      allow get: if isSignedIn() && isValidId(userId) && isValidId(articleId) && request.auth.uid == userId;
+      allow list: if isSignedIn() && isValidId(userId) && request.auth.uid == userId && existing().userId == request.auth.uid;
+      allow create: if isVerifiedUser() && isValidId(userId) && isValidId(articleId) &&
+        request.auth.uid == userId &&
+        isValidBookmark(incoming(), userId, articleId) &&
+        incoming().createdAt == request.time;
+      allow update: if false;
+      allow delete: if isVerifiedUser() && isValidId(userId) && isValidId(articleId) && request.auth.uid == userId;
+    }
+
+    // 5. Citizen News Tips
+    match /citizen_tips/{tipId} {
+      allow get: if isSignedIn() && isValidId(tipId) && (
+        existing().authorId == request.auth.uid || isAdmin() || isActiveReporter()
+      );
+      allow list: if isSignedIn() && (
+        existing().authorId == request.auth.uid || isAdmin() || isActiveReporter()
+      );
+      allow create: if isVerifiedUser() && isValidId(tipId) && isValidCitizenTip(incoming()) &&
+        incoming().authorId == request.auth.uid &&
+        incoming().status == 'pending' &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time;
+      allow update: if isVerifiedUser() && isValidId(tipId) && isValidCitizenTip(incoming()) &&
+        incoming().authorId == existing().authorId &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time && (
+          // Action: Admin can moderate status at any time
+          (isAdmin() && incoming().diff(existing()).affectedKeys().hasOnly(['status', 'updatedAt'])) ||
+          // Action: Active Reporter can move pending tip to reviewed
+          (isActiveReporter() &&
+            existing().status == 'pending' &&
+            incoming().status == 'reviewed' &&
+            incoming().diff(existing()).affectedKeys().hasOnly(['status', 'updatedAt']))
+        );
+      allow delete: if isVerifiedUser() && isValidId(tipId) && isAdmin();
+    }
+
+    // 6. Local Business Ad Inquiries (PII Isolated: Owner or Admin only)
+    match /ad_inquiries/{inquiryId} {
+      allow get: if isSignedIn() && isValidId(inquiryId) && (
+        existing().authorId == request.auth.uid || isAdmin()
+      );
+      allow list: if isSignedIn() && (
+        existing().authorId == request.auth.uid || isAdmin()
+      );
+      allow create: if isVerifiedUser() && isValidId(inquiryId) && isValidAdInquiry(incoming()) &&
+        incoming().authorId == request.auth.uid &&
+        incoming().status == 'new' &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time;
+      allow update: if isVerifiedUser() && isValidId(inquiryId) && isValidAdInquiry(incoming()) &&
+        incoming().authorId == existing().authorId &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time &&
+        incoming().diff(existing()).affectedKeys().hasOnly(['status', 'updatedAt']) &&
+        isAdmin();
+      allow delete: if isVerifiedUser() && isValidId(inquiryId) && isAdmin();
+    }
+  }
+}

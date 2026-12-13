@@ -1,0 +1,15 @@
+node_modules/
+build/
+dist/
+coverage/
+.DS_Store
+*.log
+.env*
+!.env.example
+
+# Android Release Signing & Secrets
+*.jks
+*.keystore
+flutter_app/android/key.properties
+flutter_app/android/local.properties
+flutter_app/build/

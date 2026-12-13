@@ -1,0 +1,602 @@
+<!DOCTYPE html><html lang="gu"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fivestar News — Home &amp; Breaking News</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="c5211135cad26cb5===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'brand-red': '#D71920',
+        'on-brand-red': '#FFFFFF',
+        'text-charcoal': '#222222',
+        'live-green': '#15803D',
+        'warning-amber': '#B45309',
+        'light-primary': '#AE0011',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#D71920',
+        'light-on-primary-container': '#FFFFFF',
+        'light-secondary': '#A9352F',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FFE9E6',
+        'light-on-secondary-container': '#690006',
+        'light-tertiary': '#00588F',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#D0E4FF',
+        'light-on-tertiary-container': '#001D34',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F5F5F5',
+        'light-on-background': '#222222',
+        'light-surface': '#FFFFFF',
+        'light-surface-dim': '#EAEAEA',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F7F7F8',
+        'light-surface-container': '#EFEFEF',
+        'light-surface-container-high': '#E5E5E7',
+        'light-surface-container-highest': '#DCDCE0',
+        'light-on-surface': '#222222',
+        'light-surface-variant': '#EFEFEF',
+        'light-on-surface-variant': '#555555',
+        'light-outline': '#767676',
+        'light-outline-variant': '#E0E0E0',
+        'light-inverse-surface': '#222222',
+        'light-inverse-on-surface': '#FFFFFF',
+        'light-inverse-primary': '#FFB4AB',
+        'dark-primary': '#FFB4AB',
+        'dark-on-primary': '#690006',
+        'dark-primary-container': '#D71920',
+        'dark-on-primary-container': '#FFFFFF',
+        'dark-secondary': '#FFB4AB',
+        'dark-on-secondary': '#680207',
+        'dark-secondary-container': '#8C201D',
+        'dark-on-secondary-container': '#FF9F95',
+        'dark-tertiary': '#9ACBFF',
+        'dark-on-tertiary': '#003355',
+        'dark-tertiary-container': '#0071B6',
+        'dark-on-tertiary-container': '#E7F0FF',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#141416',
+        'dark-on-background': '#F2F2F4',
+        'dark-surface': '#1B1B1E',
+        'dark-surface-dim': '#141416',
+        'dark-surface-bright': '#2C2C30',
+        'dark-surface-container-lowest': '#111113',
+        'dark-surface-container-low': '#1E1E22',
+        'dark-surface-container': '#252529',
+        'dark-surface-container-high': '#2E2E33',
+        'dark-surface-container-highest': '#38383E',
+        'dark-on-surface': '#F2F2F4',
+        'dark-surface-variant': '#2E2E33',
+        'dark-on-surface-variant': '#B8B8C0',
+        'dark-outline': '#8E8E96',
+        'dark-outline-variant': '#38383E',
+        'dark-inverse-surface': '#F2F2F4',
+        'dark-inverse-on-surface': '#222222',
+        'dark-inverse-primary': '#C00014',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Gelasio"', 'sans-serif'],
+        'headline': ['"Gelasio"', 'sans-serif'],
+        'title': ['"Lato"', 'sans-serif'],
+        'body': ['"Lato"', 'sans-serif'],
+        'label': ['"Lato"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-lg-mobile': ['20px', { lineHeight: '26px', letterSpacing: '-0.15px', fontWeight: '700' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '700' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '700' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Gelasio:wght@600;700&amp;family=Lato:wght@400;700&amp;family=Noto+Sans+Devanagari:wght@400;600;700&amp;family=Noto+Sans+Gujarati:wght@400;600;700&amp;family=Source+Code+Pro:wght@600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="bg-light-background text-light-on-surface font-body antialiased">
+  <div class="min-h-screen max-w-[390px] mx-auto bg-light-background flex flex-col relative">
+
+    <!-- Sticky App Header (White background preserving exact Fivestar News logo) -->
+    <header class="sticky top-0 z-30 bg-light-surface border-b border-light-outline-variant">
+      <div class="px-page-margin py-gutter-sm flex items-center justify-between gap-gutter-sm">
+        <a href="#top" class="bg-light-surface rounded-sm flex items-center shrink-0" aria-label="Fivestar News Home">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrBdkGRD2NtgNhlr8fvcpkJuGMF3d-NarFGSuZ3awaYzoyXP188t7ulxyDaA62uR8Scdfo962IuhYFBKPFloQDONEUIbhQOb9JF_FRNCHpoJIEq7WnPwljRr-Oc5pwlpcy8uEzG1ZkXihjKCOxtWdy4OqM6D1ULinwG0YRhuVNZJcom_enqcRPnvdOyv_NbKvGvIZlFlX1Lz6EJd_EZzRi8ZtdxYrbSO2UG-KxiIfy4AICHcfHDHYPUWthM" alt="Fivestar News Gujarati" class="h-11 w-auto object-contain" data-stitch-original-src="5b8aa9d1ac0ada18===../../uploads/logo-news-a26324.png">
+        </a>
+
+        <div class="flex items-center gap-gutter-xs">
+          <!-- 3-Language Switcher: Gujarati / Hindi / English -->
+          <div class="inline-flex items-center bg-light-surface-container rounded-full p-gutter-xs" role="group" aria-label="Language selector">
+            <button type="button" data-lang-btn="gu" class="px-gutter-sm py-gutter-xs rounded-full bg-brand-red text-on-brand-red font-label text-label-sm transition-colors duration-state-change">
+              <span data-design-text-token="label-sm">ગુ</span>
+            </button>
+            <button type="button" data-lang-btn="hi" class="px-gutter-sm py-gutter-xs rounded-full text-light-on-surface-variant font-label text-label-sm hover:text-light-on-surface transition-colors duration-state-change">
+              <span data-design-text-token="label-sm">हि</span>
+            </button>
+            <button type="button" data-lang-btn="en" class="px-gutter-sm py-gutter-xs rounded-full text-light-on-surface-variant font-label text-label-sm hover:text-light-on-surface transition-colors duration-state-change">
+              <span data-design-text-token="label-sm">EN</span>
+            </button>
+          </div>
+
+          <!-- Search Button -->
+          <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Search news" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-surface-container-low text-light-on-surface hover:bg-light-surface-container transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]">search</span>
+          </button>
+
+          <!-- Notifications Button with Unread Badge -->
+          <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Notifications, 4 unread" class="relative inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-surface-container-low text-light-on-surface hover:bg-light-surface-container transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]">notifications</span>
+            <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" aria-hidden="true" class="absolute -top-0.5 -right-0.5 inline-flex items-center justify-center min-w-4 h-4 px-gutter-xs rounded-full bg-brand-red text-on-brand-red font-label text-label-sm tabular-nums">
+              <span data-design-text-token="label-sm">4</span>
+            </span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Breaking News Red Bar -->
+      <div class="bg-brand-red text-on-brand-red px-page-margin py-gutter-xs flex items-center gap-gutter-sm">
+        <span data-component-id="badge-live" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-sm bg-light-surface text-brand-red font-label text-label-sm uppercase shrink-0">
+          <span class="w-1.5 h-1.5 rounded-full bg-brand-red"></span>
+          <span id="ui-breaking-label" data-design-text-token="label-sm">બ્રેકિંગ</span>
+        </span>
+        <p id="ui-breaking-ticker" data-design-text-token="body-sm" class="font-body text-body-sm text-on-brand-red truncate">
+          પોરબંદર-દ્વારકા પંથકમાં ભારે વરસાદની આગાહી, તંત્ર એલર્ટ મોડ પર
+        </p>
+      </div>
+    </header>
+
+    <!-- Main Scrollable Content -->
+    <main class="flex-1 px-page-margin pt-gutter-md pb-24 flex flex-col gap-gutter-lg">
+
+      <!-- District -> Taluka Hierarchical Filter -->
+      <section aria-label="District and Taluka Filter" class="bg-light-surface rounded-md border border-light-outline-variant p-gutter-md flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <div class="flex items-center gap-gutter-xs">
+            <span class="material-symbols-outlined text-[18px] text-brand-red" aria-hidden="true">location_on</span>
+            <h2 id="ui-location-title" data-design-text-token="title-sm" class="font-title text-title-sm text-light-on-surface">જિલ્લો અને તાલુકો પસંદ કરો</h2>
+          </div>
+          <span id="ui-state-pill" data-design-text-token="label-sm" class="font-label text-label-sm px-gutter-sm py-gutter-xs rounded-full bg-light-secondary-container text-light-on-secondary-container">ગુજરાત</span>
+        </div>
+
+        <div class="grid grid-cols-2 gap-gutter-sm">
+          <label class="flex flex-col gap-gutter-xs">
+            <span id="ui-district-label" data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">જિલ્લો</span>
+            <select id="district-select" class="w-full rounded border-light-outline-variant bg-light-surface-container-low text-light-on-surface font-body text-body-sm py-gutter-xs px-gutter-sm focus:border-light-primary focus:ring-light-primary">
+              <option value="all">બધા જિલ્લા</option>
+              <option value="porbandar" selected>પોરબંદર</option>
+              <option value="dwarka">દેવભૂમિ દ્વારકા</option>
+              <option value="jamnagar">જામનગર</option>
+              <option value="rajkot">રાજકોટ</option>
+              <option value="ahmedabad">અમદાવાદ</option>
+              <option value="surat">સુરત</option>
+              <option value="kutch">કચ્છ</option>
+              <option value="vadodara">વડોદરા</option>
+            </select>
+          </label>
+
+          <label class="flex flex-col gap-gutter-xs">
+            <span id="ui-taluka-label" data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">તાલુકો</span>
+            <select id="taluka-select" class="w-full rounded border-light-outline-variant bg-light-surface-container-low text-light-on-surface font-body text-body-sm py-gutter-xs px-gutter-sm focus:border-light-primary focus:ring-light-primary">
+              <option value="all">બધા તાલુકા</option>
+              <option value="porbandar_t">પોરબંદર</option>
+              <option value="ranavav">રાણાવાવ</option>
+              <option value="kutiyana">કુતિયાણા</option>
+            </select>
+          </label>
+        </div>
+      </section>
+
+      <!-- Horizontal Category Chips -->
+      <nav aria-label="News Categories" class="flex items-center gap-gutter-sm overflow-x-auto no-scrollbar py-gutter-xs">
+        <button data-component-id="chip-filter-selected" data-component-type="chip" data-component-variant="filter" aria-pressed="true" type="button" class="shrink-0 inline-flex items-center px-gutter-md py-gutter-xs rounded-full bg-brand-red text-on-brand-red font-label text-label-lg">
+          <span id="cat-all" data-design-text-token="label-lg">બધા</span>
+        </button>
+        <button data-component-id="chip-action" data-component-type="chip" data-component-variant="action" type="button" class="shrink-0 inline-flex items-center px-gutter-md py-gutter-xs rounded-full bg-light-surface border border-light-outline-variant text-light-on-surface font-label text-label-lg hover:bg-light-surface-container-low">
+          <span id="cat-gujarat" data-design-text-token="label-lg">ગુજરાત</span>
+        </button>
+        <button data-component-id="chip-action" data-component-type="chip" data-component-variant="action" type="button" class="shrink-0 inline-flex items-center px-gutter-md py-gutter-xs rounded-full bg-light-surface border border-light-outline-variant text-light-on-surface font-label text-label-lg hover:bg-light-surface-container-low">
+          <span id="cat-politics" data-design-text-token="label-lg">રાજકારણ</span>
+        </button>
+        <button data-component-id="chip-action" data-component-type="chip" data-component-variant="action" type="button" class="shrink-0 inline-flex items-center px-gutter-md py-gutter-xs rounded-full bg-light-surface border border-light-outline-variant text-light-on-surface font-label text-label-lg hover:bg-light-surface-container-low">
+          <span id="cat-agri" data-design-text-token="label-lg">ખેતી</span>
+        </button>
+        <button data-component-id="chip-action" data-component-type="chip" data-component-variant="action" type="button" class="shrink-0 inline-flex items-center px-gutter-md py-gutter-xs rounded-full bg-light-surface border border-light-outline-variant text-light-on-surface font-label text-label-lg hover:bg-light-surface-container-low">
+          <span id="cat-sports" data-design-text-token="label-lg">રમતગમત</span>
+        </button>
+      </nav>
+
+      <!-- Featured Breaking Story Card -->
+      <section aria-label="Featured Story">
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="w-full bg-light-surface rounded-md border border-light-outline-variant overflow-hidden">
+          <div class="relative">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDcsARZVkHP_0X7Aae5962opcVkqHiB2swrEURr4JmTAHl0uLBOdr4IuCvW2m1e2_gveB0pAdQif58kSiIW8gXjxhVV1AfBNboKgBkTZuOg5FvLC0C_yENT1izXNryMjyPUE-69kATGPgEOwaUcLCgUjpyW7xAGEnUAokkVm-Uobvm_qjLNx625AMHB78tha3bypjdQpB-O0i4QUaNRDn5ZPB3i8KWqbtMVOt1NRADdEZSd-XESIEVaVJr5QQ" alt="Monsoon clouds and coastal farmland in Porbandar, Gujarat" class="w-full h-48 object-cover" data-stitch-original-src="00e3c8d1fd4b5e01===../../images/news_porbandar_rain.jpg">
+            <span class="absolute top-3 left-3 inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-sm bg-brand-red text-on-brand-red font-label text-label-sm uppercase">
+              <span id="hero-badge" data-design-text-token="label-sm">બ્રેકિંગ ન્યૂઝ</span>
+            </span>
+          </div>
+          <div class="p-gutter-lg flex flex-col gap-gutter-sm">
+            <header class="flex flex-col gap-gutter-xs">
+              <span id="hero-loc" data-design-text-token="label-sm" class="font-label text-label-sm text-brand-red uppercase">પોરબંદર • કુતિયાણા</span>
+              <h1 id="hero-title" data-design-text-token="headline-lg-mobile" class="font-headline text-headline-lg-mobile text-light-on-surface text-balance">
+                પોરબંદર અને દેવભૂમિ દ્વારકામાં મેઘમહેર, ખેડૂતોમાં ખુશીની લહેર
+              </h1>
+            </header>
+            <p id="hero-desc" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+              સૌરાષ્ટ્રના દરિયાકાંઠાના વિસ્તારોમાં સવારથી જ ધોધમાર વરસાદ શરૂ થતાં જળાશયોમાં નવા નીરની આવક થઈ છે.
+            </p>
+            <div class="pt-gutter-xs border-t border-light-outline-variant flex items-center justify-between gap-gutter-sm">
+              <span id="hero-meta" data-design-text-token="body-sm" class="font-body text-body-sm text-light-outline tabular-nums">૧૨ મિનિટ પહેલાં • રિપોર્ટર: રાજેશ મહેતા</span>
+              <button type="button" aria-label="Share story" class="inline-flex items-center gap-gutter-xs text-light-primary font-label text-label-lg">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">share</span>
+                <span id="hero-share" data-design-text-token="label-lg">શેર</span>
+              </button>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <!-- Latest News Section -->
+      <section aria-label="Latest News" class="flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between">
+          <h2 id="ui-latest-title" data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">તાજા સમાચાર</h2>
+          <a href="#all-news" id="ui-view-all" data-design-text-token="label-lg" class="font-label text-label-lg text-light-primary hover:underline">બધા જુઓ</a>
+        </div>
+
+        <!-- News Row 1 -->
+        <a href="#news-rajkot" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="w-full bg-light-surface rounded-md border border-light-outline-variant p-gutter-md flex items-start gap-gutter-md hover:bg-light-surface-container-low transition-colors duration-state-change">
+          <div class="flex-1 flex flex-col gap-gutter-xs">
+            <span id="n1-loc" data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary">રાજકોટ • ગોંડલ</span>
+            <h3 id="n1-title" data-design-text-token="title-sm" class="font-title text-title-sm text-light-on-surface text-balance">
+              રાજકોટમાં નવા આધુનિક બસ પોર્ટનું લોકાર્પણ, મુસાફરો માટે ડિજિટલ સુવિધા
+            </h3>
+            <span id="n1-meta" data-design-text-token="body-sm" class="font-body text-body-sm text-light-outline tabular-nums">૨૫ મિનિટ પહેલાં • ૩.૪K વ્યૂ</span>
+          </div>
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrDABB4ZuN6eoFMtULrN7wu3ufVyuU18UeNDEMGn2lXU0QCZnI7AN4Z3qtn-qbnkt3JXvZ_fKMQ0jro7TZNLFWw0eGoHHdc8Z0hdc2JNVwh-NQebn3kSLkj8ybhEeMXAGdCtECywv-uBEuI1pWje1G7c8j2Y-0FGgTh4nH2uK9KPaeDlH8pU5Inkxem9tBrb6mT8VCge9bCTZGwLXX2OiMnpVa-khtj9zJ7aAhmjeUJoxvum8NaDR10uF0VmoQ" alt="Modern city transit terminal in Rajkot" class="w-24 h-20 rounded object-cover shrink-0" data-stitch-original-src="2d25068d939c4775===../../images/news_rajkot_busport.jpg">
+        </a>
+
+        <!-- News Row 2 -->
+        <a href="#news-jamnagar" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="w-full bg-light-surface rounded-md border border-light-outline-variant p-gutter-md flex items-start gap-gutter-md hover:bg-light-surface-container-low transition-colors duration-state-change">
+          <div class="flex-1 flex flex-col gap-gutter-xs">
+            <span id="n2-loc" data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary">જામનગર • લાલપુર</span>
+            <h3 id="n2-title" data-design-text-token="title-sm" class="font-title text-title-sm text-light-on-surface text-balance">
+              લાલપુર તાલુકામાં ખેડૂત સહાય કેમ્પનું આયોજન, પાક વીમા અંગે માર્ગદર્શન
+            </h3>
+            <span id="n2-meta" data-design-text-token="body-sm" class="font-body text-body-sm text-light-outline tabular-nums">૪૨ મિનિટ પહેલાં • ૧.૯K વ્યૂ</span>
+          </div>
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrD1WaInXQxuFyADm3_-Q506eCmTMCqWoEE4eZIeRNSn26juPWkxbYkSQwQz29dA7G_XdwZIMl9z-DJYovgG58TeusVu5Otbk3E5UiD12IfamIvcBcN6hNxO8lR0OmeReag4rUd6y8sduI7B9h8x_vTk_a506ixbG1PpG35q74nTEDTCyHGSBugRa7j1PhlAGDyTUbUJ8ZHCjZU9dqcQQkye8aRJ4TMzc4JE-rIlIQr7Whx5b2qU3gUaPWTe5lXyCg" alt="Farmers inspecting green crops in Jamnagar" class="w-24 h-20 rounded object-cover shrink-0" data-stitch-original-src="4cdd2451723e63b6===../../images/news_jamnagar_farmers.jpg">
+        </a>
+
+        <!-- Local Business Advertisement Card (Clearly labeled Sponsored) -->
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="w-full bg-light-surface rounded-md border border-light-outline-variant overflow-hidden flex flex-col">
+          <div class="px-gutter-md py-gutter-xs bg-light-surface-container-low border-b border-light-outline-variant flex items-center justify-between">
+            <span id="ad-sponsor-tag" data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant uppercase">જાહેરાત • SPONSORED</span>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant">LOCAL AD</span>
+          </div>
+          <div class="p-gutter-md flex items-center gap-gutter-md">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrBLcA1akrVksjC7YW00z9G8EpCurLMq5aOxgzoSa3gmobpyCnDI-Q5o7sDcUVYTIHjw7h3LgnhqBqwm4_gcQac4mkSWq-vUGZOEwBJpBXbtfwcjby95OU2IZsHjtFJcDsGWZF-HoLNYDwMPzbAJVWzFRjs6UorztvrAuVCWkSUKWNoWmaZyf3UlOr3oITIoYZY5PsSRqD948Ej4XF2H_jJAweySHVJLLWfFU0MIS2CZbqoue_r6v-RPJLqXMA" alt="Patel Jewellers Porbandar gold jewelry showcase" class="w-24 h-20 rounded object-cover shrink-0" data-stitch-original-src="8810ac54bc19a403===../../images/ad_local_jewellers.jpg">
+            <div class="flex-1 flex flex-col gap-gutter-xs">
+              <h3 id="ad-title" data-design-text-token="title-sm" class="font-title text-title-sm text-light-on-surface">પટેલ જ્વેલર્સ — પોરબંદર</h3>
+              <p id="ad-desc" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">શુદ્ધ ૨૨ કેરેટ સોનાના દાગીના પર મેકિંગ ચાર્જમાં ખાસ છૂટ.</p>
+              <div class="pt-gutter-xs">
+                <a href="https://wa.me/919800000000" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded bg-light-primary text-light-on-primary font-label text-label-sm">
+                  <span class="material-symbols-outlined text-[15px]" aria-hidden="true">chat</span>
+                  <span id="ad-cta" data-design-text-token="label-sm">WhatsApp સંપર્ક</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Google AdMob Banner Slot -->
+        <aside aria-label="Advertisement" class="w-full bg-light-surface-container rounded border border-light-outline-variant py-gutter-sm px-gutter-md flex items-center justify-between">
+          <div class="flex items-center gap-gutter-sm">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm px-gutter-xs py-0.5 rounded-sm bg-light-surface text-light-outline border border-light-outline-variant">AD</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Google AdMob Banner (320×50 Test Unit)</span>
+          </div>
+          <span class="material-symbols-outlined text-[18px] text-light-outline" aria-hidden="true">info</span>
+        </aside>
+      </section>
+    </main>
+
+    <!-- Fixed 5-Tab Bottom Navigation -->
+    <nav aria-label="Main Navigation" class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[390px] z-30 bg-light-surface border-t border-light-outline-variant px-gutter-xs py-gutter-xs grid grid-cols-5 items-center">
+      <a href="#home" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs text-brand-red">
+        <span class="material-symbols-outlined text-[22px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">home</span>
+        <span id="nav-home" data-design-text-token="label-sm" class="font-label text-label-sm">હોમ</span>
+      </a>
+      <a href="#news" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs text-light-on-surface-variant hover:text-light-on-surface">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">newspaper</span>
+        <span id="nav-news" data-design-text-token="label-sm" class="font-label text-label-sm">સમાચાર</span>
+      </a>
+      <a href="#videos" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs text-light-on-surface-variant hover:text-light-on-surface">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">play_circle</span>
+        <span id="nav-videos" data-design-text-token="label-sm" class="font-label text-label-sm">વિડિયો</span>
+      </a>
+      <a href="#live-tv" class="relative flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs text-light-on-surface-variant hover:text-light-on-surface">
+        <span class="relative inline-flex">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">live_tv</span>
+          <span class="absolute -top-0.5 -right-1 w-2 h-2 rounded-full bg-brand-red"></span>
+        </span>
+        <span id="nav-livetv" data-design-text-token="label-sm" class="font-label text-label-sm">લાઇવ ટીવી</span>
+      </a>
+      <a href="#more" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs text-light-on-surface-variant hover:text-light-on-surface">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">menu</span>
+        <span id="nav-more" data-design-text-token="label-sm" class="font-label text-label-sm">વધુ</span>
+      </a>
+    </nav>
+  </div>
+
+  <script>
+    (function () {
+      const talukasByDistrict = {
+        all: {
+          gu: [{ v: 'all', l: 'બધા તાલુકા' }],
+          hi: [{ v: 'all', l: 'सभी तालुका' }],
+          en: [{ v: 'all', l: 'All Talukas' }]
+        },
+        porbandar: {
+          gu: [{ v: 'all', l: 'બધા તાલુકા' }, { v: 'porbandar_t', l: 'પોરબંદર' }, { v: 'ranavav', l: 'રાણાવાવ' }, { v: 'kutiyana', l: 'કુતિયાણા' }],
+          hi: [{ v: 'all', l: 'सभी तालुका' }, { v: 'porbandar_t', l: 'पोरबंदर' }, { v: 'ranavav', l: 'राणावाव' }, { v: 'kutiyana', l: 'कुतियाणा' }],
+          en: [{ v: 'all', l: 'All Talukas' }, { v: 'porbandar_t', l: 'Porbandar' }, { v: 'ranavav', l: 'Ranavav' }, { v: 'kutiyana', l: 'Kutiyana' }]
+        },
+        dwarka: {
+          gu: [{ v: 'all', l: 'બધા તાલુકા' }, { v: 'khambhalia', l: 'ખંભાળિયા' }, { v: 'okhamandal', l: 'ઓખામંડળ' }, { v: 'kalyanpur', l: 'કલ્યાણપુર' }, { v: 'bhanvad', l: 'ભાણવડ' }],
+          hi: [{ v: 'all', l: 'सभी तालुका' }, { v: 'khambhalia', l: 'खंभालिया' }, { v: 'okhamandal', l: 'ओखामंडल' }, { v: 'kalyanpur', l: 'कल्याणपुर' }, { v: 'bhanvad', l: 'भाणवड' }],
+          en: [{ v: 'all', l: 'All Talukas' }, { v: 'khambhalia', l: 'Khambhalia' }, { v: 'okhamandal', l: 'Okhamandal' }, { v: 'kalyanpur', l: 'Kalyanpur' }, { v: 'bhanvad', l: 'Bhanvad' }]
+        },
+        jamnagar: {
+          gu: [{ v: 'all', l: 'બધા તાલુકા' }, { v: 'jamnagar_t', l: 'જામનગર' }, { v: 'lalpur', l: 'લાલપુર' }, { v: 'kalavad', l: 'કાલાવડ' }, { v: 'dhrol', l: 'ધ્રોલ' }],
+          hi: [{ v: 'all', l: 'सभी तालुका' }, { v: 'jamnagar_t', l: 'जामनगर' }, { v: 'lalpur', l: 'लालपुर' }, { v: 'kalavad', l: 'कालावड' }, { v: 'dhrol', l: 'ध्रोल' }],
+          en: [{ v: 'all', l: 'All Talukas' }, { v: 'jamnagar_t', l: 'Jamnagar' }, { v: 'lalpur', l: 'Lalpur' }, { v: 'kalavad', l: 'Kalavad' }, { v: 'dhrol', l: 'Dhrol' }]
+        },
+        rajkot: {
+          gu: [{ v: 'all', l: 'બધા તાલુકા' }, { v: 'rajkot_t', l: 'રાજકોટ' }, { v: 'gondal', l: 'ગોંડલ' }, { v: 'jetpur', l: 'જેતપુર' }, { v: 'dhoraji', l: 'ધોરાજી' }],
+          hi: [{ v: 'all', l: 'सभी तालुका' }, { v: 'rajkot_t', l: 'राजकोट' }, { v: 'gondal', l: 'गोंडल' }, { v: 'jetpur', l: 'जेतपुर' }, { v: 'dhoraji', l: 'धोराजी' }],
+          en: [{ v: 'all', l: 'All Talukas' }, { v: 'rajkot_t', l: 'Rajkot' }, { v: 'gondal', l: 'Gondal' }, { v: 'jetpur', l: 'Jetpur' }, { v: 'dhoraji', l: 'Dhoraji' }]
+        },
+        ahmedabad: {
+          gu: [{ v: 'all', l: 'બધા તાલુકા' }, { v: 'ahmedabad_city', l: 'અમદાવાદ શહેર' }, { v: 'daskroi', l: 'દસ્ક્રોઈ' }, { v: 'sanand', l: 'સાણંદ' }, { v: 'dholka', l: 'ધોળકા' }],
+          hi: [{ v: 'all', l: 'सभी तालुका' }, { v: 'ahmedabad_city', l: 'अहमदाबाद शहर' }, { v: 'daskroi', l: 'दसक्रोई' }, { v: 'sanand', l: 'साणंद' }, { v: 'dholka', l: 'धोलका' }],
+          en: [{ v: 'all', l: 'All Talukas' }, { v: 'ahmedabad_city', l: 'Ahmedabad City' }, { v: 'daskroi', l: 'Daskroi' }, { v: 'sanand', l: 'Sanand' }, { v: 'dholka', l: 'Dholka' }]
+        },
+        surat: {
+          gu: [{ v: 'all', l: 'બધા તાલુકા' }, { v: 'surat_city', l: 'સુરત શહેર' }, { v: 'choryasi', l: 'ચોર્યાસી' }, { v: 'olpad', l: 'ઓલપાડ' }, { v: 'bardoli', l: 'બારડોલી' }],
+          hi: [{ v: 'all', l: 'सभी तालुका' }, { v: 'surat_city', l: 'सूरत शहर' }, { v: 'choryasi', l: 'चोरयासी' }, { v: 'olpad', l: 'ओलपाड' }, { v: 'bardoli', l: 'बारडोली' }],
+          en: [{ v: 'all', l: 'All Talukas' }, { v: 'surat_city', l: 'Surat City' }, { v: 'choryasi', l: 'Choryasi' }, { v: 'olpad', l: 'Olpad' }, { v: 'bardoli', l: 'Bardoli' }]
+        },
+        kutch: {
+          gu: [{ v: 'all', l: 'બધા તાલુકા' }, { v: 'bhuj', l: 'ભુજ' }, { v: 'gandhidham', l: 'ગાંધીધામ' }, { v: 'anjar', l: 'અંજાર' }, { v: 'mandvi', l: 'માંડવી' }],
+          hi: [{ v: 'all', l: 'सभी तालुका' }, { v: 'bhuj', l: 'भुज' }, { v: 'gandhidham', l: 'गांधीधाम' }, { v: 'anjar', l: 'अंजार' }, { v: 'mandvi', l: 'मांडवी' }],
+          en: [{ v: 'all', l: 'All Talukas' }, { v: 'bhuj', l: 'Bhuj' }, { v: 'gandhidham', l: 'Gandhidham' }, { v: 'anjar', l: 'Anjar' }, { v: 'mandvi', l: 'Mandvi' }]
+        },
+        vadodara: {
+          gu: [{ v: 'all', l: 'બધા તાલુકા' }, { v: 'vadodara_t', l: 'વડોદરા' }, { v: 'savli', l: 'સાવલી' }, { v: 'padra', l: 'પાદરા' }, { v: 'karjan', l: 'કરજણ' }],
+          hi: [{ v: 'all', l: 'सभी तालुका' }, { v: 'vadodara_t', l: 'वडोदरा' }, { v: 'savli', l: 'सावली' }, { v: 'padra', l: 'पादरा' }, { v: 'karjan', l: 'करजण' }],
+          en: [{ v: 'all', l: 'All Talukas' }, { v: 'vadodara_t', l: 'Vadodara' }, { v: 'savli', l: 'Savli' }, { v: 'padra', l: 'Padra' }, { v: 'karjan', l: 'Karjan' }]
+        }
+      };
+
+      const i18n = {
+        gu: {
+          'ui-breaking-label': 'બ્રેકિંગ',
+          'ui-breaking-ticker': 'પોરબંદર-દ્વારકા પંથકમાં ભારે વરસાદની આગાહી, તંત્ર એલર્ટ મોડ પર',
+          'ui-location-title': 'જિલ્લો અને તાલુકો પસંદ કરો',
+          'ui-state-pill': 'ગુજરાત',
+          'ui-district-label': 'જિલ્લો',
+          'ui-taluka-label': 'તાલુકો',
+          'cat-all': 'બધા',
+          'cat-gujarat': 'ગુજરાત',
+          'cat-politics': 'રાજકારણ',
+          'cat-agri': 'ખેતી',
+          'cat-sports': 'રમતગમત',
+          'hero-badge': 'બ્રેકિંગ ન્યૂઝ',
+          'hero-loc': 'પોરબંદર • કુતિયાણા',
+          'hero-title': 'પોરબંદર અને દેવભૂમિ દ્વારકામાં મેઘમહેર, ખેડૂતોમાં ખુશીની લહેર',
+          'hero-desc': 'સૌરાષ્ટ્રના દરિયાકાંઠાના વિસ્તારોમાં સવારથી જ ધોધમાર વરસાદ શરૂ થતાં જળાશયોમાં નવા નીરની આવક થઈ છે.',
+          'hero-meta': '૧૨ મિનિટ પહેલાં • રિપોર્ટર: રાજેશ મહેતા',
+          'hero-share': 'શેર',
+          'ui-latest-title': 'તાજા સમાચાર',
+          'ui-view-all': 'બધા જુઓ',
+          'n1-loc': 'રાજકોટ • ગોંડલ',
+          'n1-title': 'રાજકોટમાં નવા આધુનિક બસ પોર્ટનું લોકાર્પણ, મુસાફરો માટે ડિજિટલ સુવિધા',
+          'n1-meta': '૨૫ મિનિટ પહેલાં • ૩.૪K વ્યૂ',
+          'n2-loc': 'જામનગર • લાલપુર',
+          'n2-title': 'લાલપુર તાલુકામાં ખેડૂત સહાય કેમ્પનું આયોજન, પાક વીમા અંગે માર્ગદર્શન',
+          'n2-meta': '૪૨ મિનિટ પહેલાં • ૧.૯K વ્યૂ',
+          'ad-sponsor-tag': 'જાહેરાત • SPONSORED',
+          'ad-title': 'પટેલ જ્વેલર્સ — પોરબંદર',
+          'ad-desc': 'શુદ્ધ ૨૨ કેરેટ સોનાના દાગીના પર મેકિંગ ચાર્જમાં ખાસ છૂટ.',
+          'ad-cta': 'WhatsApp સંપર્ક',
+          'nav-home': 'હોમ',
+          'nav-news': 'સમાચાર',
+          'nav-videos': 'વિડિયો',
+          'nav-livetv': 'લાઇવ ટીવી',
+          'nav-more': 'વધુ'
+        },
+        hi: {
+          'ui-breaking-label': 'ब्रेकिंग',
+          'ui-breaking-ticker': 'पोरबंदर-द्वारका क्षेत्र में भारी बारिश का अलर्ट, प्रशासन सतर्क',
+          'ui-location-title': 'जिला और तालुका चुनें',
+          'ui-state-pill': 'गुजरात',
+          'ui-district-label': 'जिला',
+          'ui-taluka-label': 'तालुका',
+          'cat-all': 'सभी',
+          'cat-gujarat': 'गुजरात',
+          'cat-politics': 'राजनीति',
+          'cat-agri': 'कृषि',
+          'cat-sports': 'खेल',
+          'hero-badge': 'ब्रेकिंग न्यूज़',
+          'hero-loc': 'पोरबंदर • कुतियाणा',
+          'hero-title': 'पोरबंदर और देवभूमि द्वारका में झमाझम बारिश, किसानों में खुशी की लहर',
+          'hero-desc': 'सौराष्ट्र के तटीय इलाकों में सुबह से तेज बारिश शुरू होने से जलाशयों में नए पानी की आवक हुई है।',
+          'hero-meta': '12 मिनट पहले • रिपोर्टर: राजेश मेहता',
+          'hero-share': 'शेयर',
+          'ui-latest-title': 'ताज़ा समाचार',
+          'ui-view-all': 'सभी देखें',
+          'n1-loc': 'राजकोट • गोंडल',
+          'n1-title': 'राजकोट में नए आधुनिक बस पोर्ट का लोकार्पण, यात्रियों के लिए डिजिटल सुविधा',
+          'n1-meta': '25 मिनट पहले • 3.4K व्यूज',
+          'n2-loc': 'जामनगर • लालपुर',
+          'n2-title': 'लालपुर तालुका में किसान सहायता शिविर का आयोजन, फसल बीमा पर मार्गदर्शन',
+          'n2-meta': '42 मिनट पहले • 1.9K व्यूज',
+          'ad-sponsor-tag': 'विज्ञापन • SPONSORED',
+          'ad-title': 'पटेल ज्वेलर्स — पोरबंदर',
+          'ad-desc': 'शुद्ध 22 कैरेट सोने के आभूषणों पर मेकिंग चार्ज में विशेष छूट।',
+          'ad-cta': 'WhatsApp संपर्क',
+          'nav-home': 'होम',
+          'nav-news': 'समाचार',
+          'nav-videos': 'वीडियो',
+          'nav-livetv': 'लाइव टीवी',
+          'nav-more': 'अधिक'
+        },
+        en: {
+          'ui-breaking-label': 'BREAKING',
+          'ui-breaking-ticker': 'Heavy rain alert across Porbandar-Dwarka coast, administration on alert',
+          'ui-location-title': 'Select District & Taluka',
+          'ui-state-pill': 'Gujarat',
+          'ui-district-label': 'District',
+          'ui-taluka-label': 'Taluka',
+          'cat-all': 'All',
+          'cat-gujarat': 'Gujarat',
+          'cat-politics': 'Politics',
+          'cat-agri': 'Agriculture',
+          'cat-sports': 'Sports',
+          'hero-badge': 'BREAKING NEWS',
+          'hero-loc': 'Porbandar • Kutiyana',
+          'hero-title': 'Monsoon showers bring relief across Porbandar and Devbhumi Dwarka',
+          'hero-desc': 'Steady rainfall along the Saurashtra coast since morning has boosted water levels across local reservoirs.',
+          'hero-meta': '12m ago • Reporter: Rajesh Mehta',
+          'hero-share': 'Share',
+          'ui-latest-title': 'Latest News',
+          'ui-view-all': 'View All',
+          'n1-loc': 'Rajkot • Gondal',
+          'n1-title': 'New modern bus port inaugurated in Rajkot with digital passenger amenities',
+          'n1-meta': '25m ago • 3.4K views',
+          'n2-loc': 'Jamnagar • Lalpur',
+          'n2-title': 'Farmer assistance camp held in Lalpur taluka covering crop insurance',
+          'n2-meta': '42m ago • 1.9K views',
+          'ad-sponsor-tag': 'Advertisement • SPONSORED',
+          'ad-title': 'Patel Jewellers — Porbandar',
+          'ad-desc': 'Special making-charge discount on hallmarked 22K gold jewellery.',
+          'ad-cta': 'WhatsApp Us',
+          'nav-home': 'Home',
+          'nav-news': 'News',
+          'nav-videos': 'Videos',
+          'nav-livetv': 'Live TV',
+          'nav-more': 'More'
+        }
+      };
+
+      const districtNames = {
+        gu: { all: 'બધા જિલ્લા', porbandar: 'પોરબંદર', dwarka: 'દેવભૂમિ દ્વારકા', jamnagar: 'જામનગર', rajkot: 'રાજકોટ', ahmedabad: 'અમદાવાદ', surat: 'સુરત', kutch: 'કચ્છ', vadodara: 'વડોદરા' },
+        hi: { all: 'सभी जिले', porbandar: 'पोरबंदर', dwarka: 'देवभूमि द्वारका', jamnagar: 'जामनगर', rajkot: 'राजकोट', ahmedabad: 'अहमदाबाद', surat: 'सूरत', kutch: 'कच्छ', vadodara: 'वडोदरा' },
+        en: { all: 'All Districts', porbandar: 'Porbandar', dwarka: 'Devbhumi Dwarka', jamnagar: 'Jamnagar', rajkot: 'Rajkot', ahmedabad: 'Ahmedabad', surat: 'Surat', kutch: 'Kutch', vadodara: 'Vadodara' }
+      };
+
+      let currentLang = 'gu';
+      const districtSelect = document.getElementById('district-select');
+      const talukaSelect = document.getElementById('taluka-select');
+
+      function updateTalukas() {
+        const dist = districtSelect.value;
+        const list = (talukasByDistrict[dist] && talukasByDistrict[dist][currentLang]) || talukasByDistrict.all[currentLang];
+        talukaSelect.innerHTML = '';
+        list.forEach(function (item) {
+          const opt = document.createElement('option');
+          opt.value = item.v;
+          opt.textContent = item.l;
+          talukaSelect.appendChild(opt);
+        });
+      }
+
+      function setLanguage(lang) {
+        currentLang = lang;
+        document.documentElement.lang = lang;
+        const dict = i18n[lang];
+        Object.keys(dict).forEach(function (id) {
+          const el = document.getElementById(id);
+          if (el) el.textContent = dict[id];
+        });
+        Array.from(districtSelect.options).forEach(function (opt) {
+          if (districtNames[lang][opt.value]) {
+            opt.textContent = districtNames[lang][opt.value];
+          }
+        });
+        updateTalukas();
+        document.querySelectorAll('[data-lang-btn]').forEach(function (btn) {
+          const active = btn.getAttribute('data-lang-btn') === lang;
+          btn.className = active
+            ? 'px-gutter-sm py-gutter-xs rounded-full bg-brand-red text-on-brand-red font-label text-label-sm transition-colors duration-state-change'
+            : 'px-gutter-sm py-gutter-xs rounded-full text-light-on-surface-variant font-label text-label-sm hover:text-light-on-surface transition-colors duration-state-change';
+        });
+      }
+
+      document.querySelectorAll('[data-lang-btn]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          setLanguage(btn.getAttribute('data-lang-btn'));
+        });
+      });
+
+      districtSelect.addEventListener('change', updateTalukas);
+    })();
+  </script>
+
+
+</body></html>
